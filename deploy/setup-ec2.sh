@@ -76,8 +76,12 @@ install_system_packages() {
         nginx curl git ca-certificates rsync
       ;;
     dnf|yum)
+      # Amazon Linux ships curl-minimal; installing "curl" conflicts with it.
+      if ! command -v curl >/dev/null 2>&1; then
+        "$pkg" install -y curl-minimal || "$pkg" install -y curl
+      fi
       "$pkg" install -y \
-        python3 python3-pip nginx curl git rsync \
+        python3 python3-pip nginx git rsync \
         gcc python3-devel
       ;;
     *)
