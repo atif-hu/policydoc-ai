@@ -18,10 +18,8 @@ Hierarchical document tree
 User asks a question
         │
         ▼
-LLM reasons over document tree → selects node IDs
-        │
-        ▼
-Extract node text
+LangGraph RAG pipeline
+  prepare_outline → select_nodes → extract_context → generate_answer
         │
         ▼
 Final LLM answer + citations
@@ -78,6 +76,17 @@ Open http://localhost:5173
    - *How many vacation days do new employees get?*
    - *What are the remote work requirements?*
 
+## LangGraph orchestration
+
+Both **indexing** and **Q&A** run as [LangGraph](https://langchain-ai.github.io/langgraph/) state machines (no vector DB):
+
+| Graph | Steps |
+|-------|--------|
+| **Index** | `detect_sections` → `build_tree` → `enrich_summaries` |
+| **RAG** | `prepare_outline` → `select_nodes` → `extract_context` → `generate_answer` |
+
+View the RAG graph as Mermaid: `GET http://127.0.0.1:8000/api/graph/rag`
+
 ## Project structure
 
 ```
@@ -85,9 +94,12 @@ policydoc-ai/
 ├── backend/
 │   ├── main.py              # FastAPI routes
 │   └── app/
+│       ├── graph/
+│       │   ├── rag_graph.py   # LangGraph Q&A pipeline
+│       │   └── index_graph.py # LangGraph indexing pipeline
 │       ├── pdf_parser.py    # PyMuPDF page extraction
-│       ├── tree_builder.py  # PageIndex-style hierarchical index
-│       ├── retriever.py     # LLM tree reasoning + answer
+│       ├── tree_builder.py  # Section heuristics (used by index graph)
+│       ├── retriever.py     # Entry → rag_graph
 │       └── storage.py       # JSON document store
 ├── frontend/
 │   └── src/                 # React chat UI
@@ -130,3 +142,7 @@ pip install pageindex
 ## License
 
 MIT — demo/educational use.
+
+## Deploy on AWS EC2
+
+See **[deploy/DEPLOY-EC2.md](deploy/DEPLOY-EC2.md)** for step-by-step EC2 launch, security group, SSH, and one-command setup (`deploy/setup-ec2.sh`).

@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PolicyDoc AI — Vectorless RAG</title>
+    <title>PolicyDoc AI - Vectorless RAG</title>
+    <link rel="icon" type="image/png" href="/policydocAI-logo.png" />
+    <script>
+      (function () {
+        var stored = localStorage.getItem("policydoc-theme");
+        if (stored === "light" || stored === "dark") {
+          document.documentElement.setAttribute("data-theme", stored);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

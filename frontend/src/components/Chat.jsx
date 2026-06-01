@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Chat({
   messages,
@@ -27,32 +28,41 @@ export default function Chat({
   return (
     <div className="main">
       <header className="chat-header">
-        <h2>{activeDoc ? activeDoc.filename : "PolicyDoc AI"}</h2>
-        <p>
-          {activeDoc
-            ? `${activeDoc.page_count} pages · Vectorless PageIndex RAG`
-            : "Upload a policy PDF to start"}
-        </p>
+        <div className="chat-header-text">
+          <h2>{activeDoc ? activeDoc.filename : "PolicyDoc AI"}</h2>
+          <p>
+            {activeDoc
+              ? `${activeDoc.page_count} pages · Vectorless PageIndex RAG`
+              : "Upload a policy PDF to start"}
+          </p>
+        </div>
+        <div className="theme-toggle-mobile">
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="messages">
         {messages.length === 0 && !loading && (
           <div className="empty-state">
-            <div className="icon">📑</div>
+            <img
+              className="empty-state-logo"
+              src="/policydocAI-logo.png"
+              alt=""
+            />
             <h3>Ask anything about your policy document</h3>
             <p>
               No vector database — the LLM reasons over a hierarchical document
               tree to find relevant sections.
             </p>
-            <pre className="flow-diagram">{`PDF upload
-    ↓
+            <div className="flow-diagram">{`PDF upload
+↓
 PageIndex tree (sections, summaries, pages)
-    ↓
+↓
 Your question
-    ↓
+↓
 LLM selects relevant node IDs
-    ↓
-Answer + citations`}</pre>
+↓
+Answer + citations`}</div>
           </div>
         )}
 

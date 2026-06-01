@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import settings
+from app.config import cors_origin_list, settings
 from app.models import ChatRequest, ChatResponse, DocumentMeta, UploadResponse
 from app.pdf_parser import extract_pages
 from app.retriever import retrieve_and_answer, tree_preview
@@ -20,7 +20,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=cors_origin_list(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -33,7 +33,16 @@ def health():
         "status": "ok",
         "llm_configured": bool(settings.openai_api_key),
         "model": settings.openai_model,
+        "orchestration": "langgraph",
     }
+
+
+@app.get("/api/graph/rag")
+def rag_graph_info():
+    """LangGraph RAG pipeline structure (Mermaid diagram)."""
+    from app.graph.rag_graph import get_rag_graph_mermaid
+
+    return {"mermaid": get_rag_graph_mermaid()}
 
 
 @app.get("/api/documents", response_model=list[DocumentMeta])

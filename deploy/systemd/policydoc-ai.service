@@ -1,0 +1,16 @@
+[Unit]
+Description=PolicyDoc AI FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=policydoc
+Group=policydoc
+WorkingDirectory=/opt/policydoc-ai/backend
+EnvironmentFile=/opt/policydoc-ai/.env
+ExecStart=/opt/policydoc-ai/backend/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

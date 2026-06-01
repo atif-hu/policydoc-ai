@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 import * as api from "./api";
 import Chat from "./components/Chat";
+import ThemeToggle from "./components/ThemeToggle";
 import Upload from "./components/Upload";
 
 export default function App() {
@@ -107,12 +108,18 @@ export default function App() {
     <div className="app">
       <aside className="sidebar">
         <div className="logo">
-          <div className="logo-icon">📑</div>
+          <img
+            className="logo-image"
+            src="/policydocAI-logo.png"
+            alt="PolicyDoc AI"
+          />
           <div>
             <h1>PolicyDoc AI</h1>
             <p>Vectorless PageIndex RAG</p>
           </div>
         </div>
+
+        <ThemeToggle />
 
         <span
           className={`badge ${status?.llm_configured ? "" : "offline"}`}
@@ -123,11 +130,10 @@ export default function App() {
         <Upload onUpload={handleUpload} disabled={uploading} />
 
         {uploading && (
-          <p style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+          <p className="status-text">
             Indexing document (this may take a minute)…
           </p>
         )}
-
         <div className="doc-list">
           {documents.map((doc) => (
             <button

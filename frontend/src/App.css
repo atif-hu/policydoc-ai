@@ -20,6 +20,7 @@
   flex-direction: column;
   padding: 1.25rem;
   gap: 1rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .logo {
@@ -28,14 +29,13 @@
   gap: 0.6rem;
 }
 
-.logo-icon {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--accent), #6366f1);
+.logo-image {
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .logo h1 {
@@ -43,12 +43,81 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
+  color: var(--text);
 }
 
 .logo p {
   margin: 0;
   font-size: 0.7rem;
   color: var(--text-muted);
+}
+
+.theme-toggle {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sidebar .theme-toggle {
+  display: flex;
+}
+
+.theme-toggle-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar .theme-toggle {
+    display: none;
+  }
+
+  .theme-toggle-mobile {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle-mobile .theme-toggle {
+    min-width: 140px;
+  }
+}
+
+.theme-toggle-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.25rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.theme-toggle-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.theme-toggle-label {
+  line-height: 1;
 }
 
 .badge {
@@ -72,7 +141,7 @@
 }
 
 .badge.offline {
-  background: rgba(245, 158, 11, 0.15);
+  background: var(--warning-soft);
   color: var(--warning);
 }
 
@@ -100,7 +169,7 @@
 
 .doc-item.active {
   background: var(--accent-soft);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: var(--accent-border);
 }
 
 .doc-item .name {
@@ -124,6 +193,7 @@
   text-align: center;
   transition: border-color 0.15s, background 0.15s;
   cursor: pointer;
+  background: var(--bg);
 }
 
 .upload-zone:hover,
@@ -153,19 +223,29 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background: var(--bg);
 }
 
 .chat-header {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border);
-  background: rgba(26, 35, 50, 0.6);
-  backdrop-filter: blur(8px);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chat-header-text {
+  min-width: 0;
 }
 
 .chat-header h2 {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 .chat-header p {
@@ -194,10 +274,13 @@
   color: var(--text-muted);
 }
 
-.empty-state .icon {
-  font-size: 3rem;
+.empty-state-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
   margin-bottom: 1rem;
-  opacity: 0.5;
+  box-shadow: var(--shadow-md);
 }
 
 .empty-state h3 {
@@ -206,18 +289,30 @@
   font-size: 1.1rem;
 }
 
+.empty-state p {
+  max-width: 420px;
+  line-height: 1.55;
+}
+
 .flow-diagram {
   margin-top: 2rem;
   font-family: var(--mono);
   font-size: 0.65rem;
-  line-height: 1.6;
-  text-align: left;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
   color: var(--text-muted);
   max-width: 420px;
+  min-height: 10rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .message {
@@ -249,6 +344,7 @@
   border-radius: var(--radius);
   font-size: 0.9rem;
   line-height: 1.55;
+  color: var(--text);
 }
 
 .message.user .bubble {
@@ -260,6 +356,7 @@
   background: var(--assistant-bubble);
   border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
 }
 
 .bubble p {
@@ -269,18 +366,34 @@
   margin-bottom: 0;
 }
 
+.bubble a {
+  color: var(--accent);
+}
+
+.bubble code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.bubble strong {
+  color: var(--text);
+}
+
 .reasoning {
   margin-top: 0.75rem;
   padding: 0.6rem 0.75rem;
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--reasoning-bg);
   border-radius: 8px;
   font-size: 0.75rem;
   color: var(--text-muted);
-  border-left: 3px solid #6366f1;
+  border-left: 3px solid var(--reasoning-border);
 }
 
 .reasoning strong {
-  color: #a5b4fc;
+  color: var(--reasoning-label);
   display: block;
   margin-bottom: 0.25rem;
   font-size: 0.7rem;
@@ -299,7 +412,7 @@
   font-size: 0.7rem;
   padding: 0.3rem 0.55rem;
   background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid var(--accent-border);
   border-radius: 6px;
   color: var(--accent);
   font-family: var(--mono);
@@ -369,6 +482,12 @@
   color: var(--text);
   font-size: 0.9rem;
   line-height: 1.4;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-row textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
 }
 
 .input-row textarea:focus {
@@ -378,7 +497,7 @@
 }
 
 .input-row textarea:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 .send-btn {
@@ -389,11 +508,11 @@
   border-radius: var(--radius);
   font-weight: 600;
   font-size: 0.85rem;
-  transition: opacity 0.15s, transform 0.1s;
+  transition: opacity 0.15s, transform 0.1s, background 0.15s;
 }
 
 .send-btn:hover:not(:disabled) {
-  filter: brightness(1.1);
+  background: var(--accent-hover);
 }
 
 .send-btn:disabled {
@@ -402,12 +521,12 @@
 }
 
 .error-banner {
-  margin: 0 1.5rem;
+  margin: 0.75rem 1.5rem 0;
   padding: 0.65rem 1rem;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
   border-radius: var(--radius);
-  color: #fca5a5;
+  color: var(--error-text);
   font-size: 0.8rem;
 }
 
@@ -438,4 +557,9 @@
   font-family: var(--mono);
   color: var(--accent);
   margin-right: 0.35rem;
+}
+
+.status-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }

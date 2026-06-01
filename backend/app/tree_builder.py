@@ -175,16 +175,7 @@ def _enrich_summaries(tree: list[dict], doc_title: str) -> list[dict]:
 
 
 def build_document_tree(pages: list[dict], filename: str) -> dict[str, Any]:
-    """Full pipeline: pages -> hierarchical tree with summaries."""
-    doc_title = filename.rsplit(".", 1)[0].replace("_", " ").replace("-", " ")
-    sections = _detect_sections(pages)
-    tree = _sections_to_tree(sections, doc_title)
-    tree = _enrich_summaries(tree, doc_title)
-    doc_description = tree[0].pop("doc_description", "") if tree else ""
-    return {
-        "doc_name": doc_title,
-        "doc_description": doc_description,
-        "page_count": len(pages),
-        "structure": tree,
-        "pages": pages,
-    }
+    """Full pipeline: pages -> hierarchical tree (LangGraph)."""
+    from .graph.index_graph import run_index_graph
+
+    return run_index_graph(pages, filename)
