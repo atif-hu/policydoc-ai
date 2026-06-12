@@ -51,7 +51,7 @@ export default function Chat({
             />
             <h3>Ask anything about your policy document</h3>
             <p>
-              No vector database — the LLM reasons over a hierarchical document
+              No vector database - the LLM reasons over a hierarchical document
               tree to find relevant sections.
             </p>
             <div className="flow-diagram">{`PDF upload

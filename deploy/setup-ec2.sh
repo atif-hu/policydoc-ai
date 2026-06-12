@@ -60,6 +60,21 @@ install_node() {
   esac
 }
 
+python_bin() {
+  for candidate in python3.11 python3.10 python3; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      local minor
+      minor=$("$candidate" -c "import sys; print(sys.version_info.minor)")
+      if [[ "$candidate" == "python3" ]] && [[ "$minor" -lt 10 ]]; then
+        continue
+      fi
+      echo "$candidate"
+      return
+    fi
+  done
+  echo "python3"
+}
+
 install_system_packages() {
   local os_id pkg
   os_id=$(detect_os)
@@ -81,8 +96,9 @@ install_system_packages() {
         "$pkg" install -y curl-minimal || "$pkg" install -y curl
       fi
       "$pkg" install -y \
+        python3.11 python3.11-pip python3.11-devel \
         python3 python3-pip nginx git rsync \
-        gcc python3-devel
+        gcc
       ;;
     *)
       echo "Unsupported Linux distribution. Use Amazon Linux 2023 or Ubuntu 22.04+."
@@ -162,7 +178,9 @@ mkdir -p "$APP_DIR/backend/data/uploads" "$APP_DIR/backend/data/indexes"
 chown -R "$APP_USER:$APP_USER" "$APP_DIR"
 
 echo "==> Python virtualenv + dependencies..."
-sudo -u "$APP_USER" python3 -m venv "$APP_DIR/backend/.venv"
+PYTHON=$(python_bin)
+echo "    Using $PYTHON ($($PYTHON --version))"
+sudo -u "$APP_USER" "$PYTHON" -m venv "$APP_DIR/backend/.venv"
 sudo -u "$APP_USER" "$APP_DIR/backend/.venv/bin/pip" install -q --upgrade pip
 sudo -u "$APP_USER" "$APP_DIR/backend/.venv/bin/pip" install -q -r "$APP_DIR/backend/requirements.txt"
 

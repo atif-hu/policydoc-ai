@@ -1,5 +1,7 @@
 """Shared helpers for document tree navigation (used by retriever + LangGraph)."""
 
+from __future__ import annotations
+
 from typing import Any
 
 
